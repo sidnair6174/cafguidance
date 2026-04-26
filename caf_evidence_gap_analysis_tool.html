@@ -1,0 +1,738 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-mono,monospace);background:transparent}
+.wrap{padding:8px 0;color:var(--color-text-primary)}
+.hdr{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 18px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.hdr-icon{width:40px;height:40px;background:var(--color-background-info);border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.hdr-title{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.hdr-sub{font-size:11px;color:var(--color-text-secondary);margin-top:2px;letter-spacing:0.3px}
+.tabs{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:14px}
+.tab{padding:9px 16px;font-size:12px;font-family:var(--font-mono,monospace);cursor:pointer;background:none;border:none;color:var(--color-text-secondary);border-bottom:2px solid transparent;transition:all 0.15s}
+.tab.active{color:var(--color-text-info);border-bottom-color:var(--color-border-info)}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px 18px;margin-bottom:12px}
+.lbl{font-size:11px;color:var(--color-text-secondary);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px;display:block}
+select{width:100%;padding:9px 12px;font-size:13px;font-family:var(--font-mono,monospace);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);cursor:pointer}
+.out-hdr{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px 18px;margin-bottom:12px}
+.out-id{font-size:24px;font-weight:500;color:var(--color-text-info);font-family:var(--font-mono,monospace)}
+.out-name{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-top:3px}
+.out-sum{font-size:13px;color:var(--color-text-secondary);margin-top:6px;line-height:1.55;font-family:var(--font-sans,sans-serif)}
+.out-meta{font-size:11px;color:var(--color-text-tertiary);margin-top:8px}
+.sec-title{font-size:11px;color:var(--color-text-info);letter-spacing:1px;text-transform:uppercase;font-weight:500;margin-bottom:10px}
+.ev-item{display:flex;gap:10px;padding:9px 11px;border-radius:var(--border-radius-md);margin-bottom:5px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);font-size:12.5px;line-height:1.5;font-family:var(--font-sans,sans-serif);color:var(--color-text-primary);align-items:flex-start}
+.ev-num{color:var(--color-text-info);font-family:var(--font-mono,monospace);font-size:11px;min-width:22px;padding-top:1px;font-weight:500}
+.rf-item{display:flex;gap:10px;padding:9px 11px;border-radius:var(--border-radius-md);margin-bottom:5px;background:var(--color-background-danger);border:0.5px solid var(--color-border-danger);font-size:12.5px;line-height:1.5;font-family:var(--font-sans,sans-serif);color:var(--color-text-danger);align-items:flex-start}
+.info-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:11px 14px;font-size:12px;color:var(--color-text-secondary);font-family:var(--font-sans,sans-serif);line-height:1.55;margin-bottom:10px}
+.partial-note{background:var(--color-background-warning);border:0.5px solid var(--color-border-warning);border-radius:var(--border-radius-md);padding:11px 14px;font-size:12px;color:var(--color-text-warning);font-family:var(--font-sans,sans-serif);line-height:1.55;margin-top:6px}
+textarea{width:100%;padding:10px 12px;font-size:13px;font-family:var(--font-sans,sans-serif);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);resize:vertical;line-height:1.55;margin-bottom:4px}
+.status-sel{padding:8px 12px;font-size:12px;font-family:var(--font-mono,monospace);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);cursor:pointer}
+.run-btn{background:var(--color-background-info);color:var(--color-text-primary);border:0.5px solid var(--color-border-info);border-radius:var(--border-radius-md);padding:10px 24px;font-size:12px;font-family:var(--font-mono,monospace);letter-spacing:0.5px;cursor:pointer;font-weight:500;transition:opacity 0.15s}
+.run-btn:disabled{opacity:0.5;cursor:not-allowed}
+.gap-strength{background:var(--color-background-success);border:0.5px solid var(--color-border-success);border-radius:var(--border-radius-md);padding:11px 14px;margin-bottom:6px;font-size:12.5px;color:var(--color-text-success);font-family:var(--font-sans,sans-serif);line-height:1.5}
+.gap-gap{background:var(--color-background-danger);border:0.5px solid var(--color-border-danger);border-radius:var(--border-radius-md);padding:11px 14px;margin-bottom:6px;font-size:12.5px;color:var(--color-text-danger);font-family:var(--font-sans,sans-serif);line-height:1.5}
+.gap-partial{background:var(--color-background-warning);border:0.5px solid var(--color-border-warning);border-radius:var(--border-radius-md);padding:11px 14px;margin-bottom:6px;font-size:12.5px;color:var(--color-text-warning);font-family:var(--font-sans,sans-serif);line-height:1.5}
+.gap-action{background:var(--color-background-secondary);border:0.5px solid var(--color-border-info);border-radius:var(--border-radius-md);padding:11px 14px;margin-bottom:6px;font-size:12.5px;color:var(--color-text-primary);font-family:var(--font-sans,sans-serif);line-height:1.5;display:flex;gap:10px}
+.gap-section-lbl{font-size:11px;letter-spacing:0.8px;text-transform:uppercase;font-weight:500;margin:12px 0 7px;font-family:var(--font-mono,monospace)}
+.lbl-s{color:var(--color-text-success)}.lbl-g{color:var(--color-text-danger)}.lbl-p{color:var(--color-text-warning)}.lbl-a{color:var(--color-text-info)}
+.badge{display:inline-block;border-radius:var(--border-radius-md);padding:2px 9px;font-size:10px;font-family:var(--font-mono,monospace);letter-spacing:0.5px;font-weight:500}
+.b-ach{background:var(--color-background-success);color:var(--color-text-success)}
+.b-par{background:var(--color-background-warning);color:var(--color-text-warning)}
+.b-not{background:var(--color-background-danger);color:var(--color-text-danger)}
+.b-nr{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:14px 0}
+.about-link{color:var(--color-text-info);text-decoration:none;font-size:12px}
+.obj-e-badge{display:inline-block;background:var(--color-background-warning);color:var(--color-text-warning);border-radius:var(--border-radius-md);padding:2px 8px;font-size:10px;font-family:var(--font-mono,monospace);margin-left:6px;vertical-align:middle}
+</style>
+
+<div class="wrap">
+<div class="hdr">
+  <div class="hdr-icon">&#128737;</div>
+  <div>
+    <div class="hdr-title">CAF Compliance Evidence &amp; Gap Analysis Tool</div>
+    <div class="hdr-sub">NCSC CAF v3.2 &bull; Ofgem NIS Guidance v3.0 &bull; DGE Supplementary Guidance &bull; Objective E (NPSA)</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('evidence',this)">Evidence requirements</button>
+  <button class="tab" onclick="showTab('gap',this)">Gap analysis</button>
+  <button class="tab" onclick="showTab('about',this)">About</button>
+</div>
+
+<div id="tab-evidence">
+  <div class="card">
+    <span class="lbl">Select CAF contributing outcome</span>
+    <select id="sel-ev" onchange="renderEvidence()"></select>
+  </div>
+  <div id="ev-content"></div>
+</div>
+
+<div id="tab-gap" style="display:none">
+  <div class="card">
+    <span class="lbl">Select CAF contributing outcome</span>
+    <select id="sel-gap" onchange="syncGapOutcome()"></select>
+  </div>
+  <div id="gap-form" style="display:none">
+    <div class="card">
+      <div class="sec-title">Organisation compliance position</div>
+      <div style="margin-bottom:12px">
+        <span class="lbl">Claimed assessment status</span>
+        <select class="status-sel" id="gap-status"></select>
+      </div>
+      <div style="margin-bottom:12px">
+        <span class="lbl">Compliance rationale</span>
+        <textarea id="gap-rat" rows="4" placeholder="Describe your current approach, processes, policies and controls in place to meet this outcome..."></textarea>
+      </div>
+      <div style="margin-bottom:14px">
+        <span class="lbl">Supporting evidence description</span>
+        <textarea id="gap-ev" rows="4" placeholder="List specific evidence: document names, system/tool names, review dates, test records, etc. Be as specific as possible."></textarea>
+      </div>
+      <button class="run-btn" id="run-btn" onclick="runGap()">Run gap analysis &#8599;</button>
+    </div>
+    <div id="gap-result"></div>
+  </div>
+</div>
+
+<div id="tab-about" style="display:none">
+  <div class="card">
+    <div class="sec-title">Source documents</div>
+    <div class="ev-item"><span class="ev-num">01</span><span>NCSC Cyber Assessment Framework v3.2 (April 2024) &mdash; 39 contributing outcomes across Objectives A&ndash;D</span></div>
+    <div class="ev-item"><span class="ev-num">02</span><span>Ofgem NIS Guidance for Downstream Gas &amp; Electricity OES in Great Britain v3.0 (January 2026)</span></div>
+    <div class="ev-item"><span class="ev-num">03</span><span>NIS Supplementary Guidance and CAF Overlay for the DGE Sector v3.0 (Ofgem/NPSA, February 2024) &mdash; includes Annex C: Objective E outcomes E1.a, E1.b, E2.a</span></div>
+    <div class="ev-item"><span class="ev-num">04</span><span>NIS Regulations 2018 (as amended) &mdash; Regulations 10 and 11</span></div>
+    <div class="ev-item"><span class="ev-num">05</span><span>NPSA (National Protective Security Authority) physical security guidance &mdash; npsa.gov.uk</span></div>
+    <hr class="divider">
+    <div class="sec-title">Key contacts</div>
+    <div class="ev-item"><span class="ev-num">&rarr;</span><span>Ofgem Cyber Security Team: cybersecurityteam@ofgem.gov.uk</span></div>
+    <div class="ev-item"><span class="ev-num">&rarr;</span><span>Ofgem NIS Incident Reporting (mandatory, 72hr): cyberincident@ofgem.gov.uk</span></div>
+    <div class="ev-item"><span class="ev-num">&rarr;</span><span>DESNZ NIS: nis.energy@energysecurity.gov.uk</span></div>
+    <div class="ev-item"><span class="ev-num">&rarr;</span><span>NCSC Incidents (24/7): 0300 020 0973 &bull; report.ncsc.gov.uk &bull; incidents@ncsc.gov.uk</span></div>
+    <hr class="divider">
+    <div class="sec-title">Important notes</div>
+    <div class="rf-item"><span style="min-width:16px;font-size:12px">!</span><span>This tool supports self-assessment only. It is not a substitute for expert judgement by suitably qualified personnel (required by Ofgem NIS Guidance v3.0 s.5) or independent legal advice.</span></div>
+    <div class="rf-item"><span style="min-width:16px;font-size:12px">!</span><span>OES must notify Ofgem of NIS Incidents within 72 hours. Failure is a contravention of Regulation 11 and may result in enforcement action.</span></div>
+    <div class="rf-item"><span style="min-width:16px;font-size:12px">!</span><span>Gap analysis is keyword-based. Richer, more specific evidence descriptions produce more actionable outputs. Always validate against actual controls and documentation.</span></div>
+    <div class="ev-item" style="background:var(--color-background-success);border-color:var(--color-border-success)"><span style="min-width:16px;font-size:12px;color:var(--color-text-success)">&#10003;</span><span style="color:var(--color-text-success)">All 42 outcomes covered: 39 NCSC CAF + 3 Ofgem DGE Objective E (E1.a, E1.b, E2.a).</span></div>
+  </div>
+</div>
+</div>
+
+<script>
+const DATA = {
+A:{label:"Objective A – Managing security risk",principles:{
+A1:{label:"A1 – Governance",outcomes:{
+"A1.a":{label:"A1.a – Board direction",partial:false,obj:"Objective A",prin:"A1 – Governance",
+summary:"You have effective organisational security management led at board level and articulated clearly in corresponding policies.",
+ev:["Board-approved security policy/strategy explicitly covering NIS network and information systems — dated, version-controlled, with board ownership documented","Board meeting minutes or papers showing regular (at least quarterly) NIS/cyber security agenda items with substantive discussion","Named board-level individual with documented accountability for NIS security (board resolution, organisational chart, or terms of reference)","Evidence board direction translates to operational practice — e.g. board-approved security programme, investment decisions traceable to board mandate","Security briefing packs or dashboards showing information presented to board is timely, accurate, and expert-informed (e.g. CISO briefings)","Records confirming all senior management and board members are subject to the same security policies — no exemptions","Communication artefacts showing board policy is disseminated to risk decision-makers across the organisation"],
+rf:["Security not a regular board agenda item","No named board-level accountable individual for NIS","Security decisions made entirely at operational level","Senior managers exempt from policy requirements"]},
+"A1.b":{label:"A1.b – Roles and responsibilities",partial:false,obj:"Objective A",prin:"A1 – Governance",
+summary:"Your organisation has established roles and responsibilities for the security of network and information systems at all levels, with clear escalation channels.",
+ev:["Documented security RACI or roles/responsibilities framework covering all levels — including NIS Responsible Officer (NRO) and Deputy NRO mandated by Ofgem NIS Guidance v3.0","Organisational chart with named post-holders for all key NIS security roles","Evidence roles are reviewed regularly for fitness for purpose — review cycle and change log","Job descriptions/terms of reference for key roles confirming adequate authority, time allocation, and resources","Clarity of overall accountability — single named individual responsible for NIS network and information system security","Competency assessments or training records confirming role-holders have required knowledge and skills","Documented escalation and communication channels (e.g. incident escalation pathways, reporting lines to senior management)"],
+rf:["Key roles unfilled or managed on ad-hoc basis","Staff unsure of their security responsibilities","Security staff lacking authority or budget to fulfil role","No NRO or DNRO registered with Ofgem and DESNZ"]},
+"A1.c":{label:"A1.c – Decision-making",partial:false,obj:"Objective A",prin:"A1 – Governance",
+summary:"You have senior-level accountability for NIS security, delegate decision-making effectively, and consider security risks in the context of other organisational risks.",
+ev:["Documented risk appetite statement approved by senior management — sufficiently granular to enable operational risk decisions (not just 'averse' or 'cautious')","Risk governance structure showing delegation and escalation of risk decisions — risk committee terms of reference, decision authority matrix","Current risk register with named owners, decision dates, rationale, and review records","Evidence NIS/cyber risks are integrated with enterprise risk management — risk committee minutes, integrated risk register","Evidence IT and OT risk decisions are coordinated — not made in isolation by separate engineering and IT teams","Risk register demonstrating risks are not left unresolved for prolonged periods awaiting decisions","Examples of escalated risks with documented senior management response"],
+rf:["Risk appetite only described in vague terms","All risks rated the same priority level","IT and OT risk decisions made in isolation","Risks unresolved on register for extended periods"]}}},
+A2:{label:"A2 – Risk management",outcomes:{
+"A2.a":{label:"A2.a – Risk management process",partial:true,obj:"Objective A",prin:"A2 – Risk management",
+summary:"Your organisation has effective internal processes for managing risks to the security of network and information systems related to the operation of your essential function(s).",
+ev:["Documented risk management methodology aligned to a recognised standard (ISA 62443-3-2, NIST RMF, ISO 27005 — as referenced in Ofgem NIS Guidance v3.0 s.4) covering the full NIS scope","Current risk register with risks described in terms of threat, vulnerability, and impact against NIS-in-scope systems (Ofgem Part B format)","Threat-informed risk assessments — documented sources of threat intelligence and how threats are mapped to specific assets","Risk assessments covering IT and OT interactions and dependencies — not systems assessed in isolation","Inherent and residual risk positions documented with existing controls identified and effectiveness assessed","Risk assessments triggered by significant events — system changes, new threat intelligence, post-incident reviews","Dynamic risk register — review cycle documented and evidenced; records of updates","Clear security requirements/control objectives derived from and traceable to risk assessments","Named risk owners at appropriate seniority with ownership and decision records","Evidence significant risk conclusions are communicated to key decision-makers","[Achieved] Detailed sector-specific and CNI-level threat analysis — not just generic threats applied to the organisation"],
+rf:["Risk assessments not based on defined threat assumptions","One-off risk assessments not refreshed","Systems assessed in isolation without IT/OT dependency consideration","No formal process to manage identified risks","Risks unresolved on register awaiting decisions"]},
+"A2.b":{label:"A2.b – Assurance",partial:false,obj:"Objective A",prin:"A2 – Risk management",
+summary:"You have gained confidence in the effectiveness of the security of your technology, people, and processes relevant to your essential function(s).",
+ev:["Documented Assurance Strategy (mandatory under Ofgem NIS Guidance v3.0 Part E) — demonstrating risk-based selection of assurance methods aligned to CAF target profile","Assurance Programme Plan with completed and planned activities covering NIS scope — submitted to Ofgem with annual report","Assurance Activity Reports submitted to Ofgem within 8 weeks of completion with findings, remediation plans, and CAF mapping","Evidence of diverse assurance methods: audit, penetration testing, red team, scenario exercises, configuration review — no sole reliance on one method","Evidence methods are appropriate for environment — e.g. consideration of testing risks in live OT environments","Remediation plan showing deficiencies are assessed, prioritised, and resolved in timely manner","Evidence assurance findings feed back into risk management and NIS improvement plan","Third-party or independent assurance records confirming security effectiveness can be verified externally","Review records confirming assurance methods remain appropriate over time"],
+rf:["Sole reliance on single assurance method or vendor claims","Assurance assumed because no known problems to date","No formal Assurance Strategy or Programme Plan","Deficiencies identified but not remediated","Assurance Activity Reports not submitted to Ofgem within required 8 weeks"]}}},
+A3:{label:"A3 – Asset management",outcomes:{
+"A3.a":{label:"A3.a – Asset management",partial:false,obj:"Objective A",prin:"A3 – Asset management",
+summary:"All assets relevant to the secure operation of essential functions are identified, inventoried, prioritised, and managed throughout their lifecycle.",
+ev:["Comprehensive asset inventory covering all NIS-in-scope network and information systems — OT/ICS/SCADA, IT systems, ancillary systems (HVAC, power, building management), and supporting infrastructure","Asset inventory aligned to and cross-referenced with NIS Scope viewpoints (systems, sites, dependencies) from Ofgem Part A","Dependencies on supporting infrastructure (power, cooling, communications) explicitly recorded","Assets prioritised/classified according to importance to essential function delivery","Named owners assigned for all assets — including physical assets and OT equipment","Inventory kept up-to-date — documented update process, frequency, and change records","Evidence of security consideration throughout asset lifecycle: procurement security requirements, secure configuration on deployment, secure decommissioning/sanitisation records","Data retention policy in place with evidence of application — no data held without business need","Succession planning for critical knowledge held by key individuals"],
+rf:["Incomplete or out-of-date asset inventory","IT and OT assets documented separately with no dependency mapping","Data held without clear retention policy","Critical knowledge held by single individuals with no succession plan","Supporting infrastructure dependencies not documented"]}}},
+A4:{label:"A4 – Supply chain",outcomes:{
+"A4.a":{label:"A4.a – Supply chain",partial:true,obj:"Objective A",prin:"A4 – Supply chain",
+summary:"You understand and manage security risks arising from your supply chain, including sub-contractors.",
+ev:["Supply chain map identifying all suppliers with access to or involvement in NIS-in-scope systems, including sub-contractors (Ofgem Part A Dependencies Viewpoint)","Security obligations documented in relevant contracts — evidence of contract review and update process","[Achieved] Deep understanding of supply chain including sub-contractors, supplier nationality, partnerships, competitors, and wider risks","Risk assessment of supply chain covering all relevant factors — linked to NIS risk register","Evidence all third-party connections are known, controlled, and meet security requirements — connection inventory","Supplier security assessments or questionnaires with results and follow-up records","Incident management process covering supply chain incidents — tested or exercised","Evidence data shared with suppliers is appropriately protected","[Achieved] Proactive contract management plan for critical supply chain contracts","[Achieved] Mutual incident management support arrangements with key suppliers documented","[Achieved] Supply chain risk assessment considers subversion by sophisticated/state-level attackers"],
+rf:["Unknown sub-contractors in the supply chain","Supplier access to NIS systems unrestricted or unmonitored","No security obligations in contracts","Unknown data held by suppliers","No incident management process covering supply chain incidents"]}}}
+}},
+B:{label:"Objective B – Protecting against cyber attack",principles:{
+B1:{label:"B1 – Service protection policies",outcomes:{
+"B1.a":{label:"B1.a – Policy development",partial:true,obj:"Objective B",prin:"B1 – Service protection policies",
+summary:"You have developed and continue to improve a set of cyber security and resilience policies, processes and procedures that manage and mitigate the risk of adverse impact on your essential function(s).",
+ev:["Complete policy suite covering: governance and risk management approach, technical security practice, and NIS regulatory compliance — explicitly covering NIS-in-scope systems including OT/ICS","Policies are practical and appropriate for the essential function and technologies — not just boilerplate","Version history and review records — review cycle documented; evidence of updates","Evidence of policy review following major incidents or significant changes to essential function or threat landscape","KPIs for security reported to executive management","[Achieved] Systems designed so security is maintained even when users do not perfectly follow procedures — defence-in-depth approach documented"],
+rf:["Policies absent, incomplete, or not universally applied","Policies not reviewed following major changes or incidents","Security solely reliant on users following manual procedures","Policies too complex or inaccessible for staff to use"]},
+"B1.b":{label:"B1.b – Policy implementation",partial:true,obj:"Objective B",prin:"B1 – Service protection policies",
+summary:"You have successfully implemented your security policies, processes and procedures and can demonstrate the security benefits achieved.",
+ev:["Policy compliance monitoring records — audit reports, compliance dashboards, or periodic compliance checks","Training records confirming all staff are aware of their responsibilities under relevant policies","Evidence policies are integrated with HR processes: joiners/movers/leavers, disciplinary procedures, trustworthiness assessments","Records of policy breach investigations — breaches with potential impact on essential function are fully investigated","Trend analysis of policy breaches with evidence of corrective action","Evidence of effective cross-organisational policy communication","[Achieved] All breaches including aggregated minor breaches assessed and acted upon"],
+rf:["Policies ignored or only partially followed","Staff unaware of their responsibilities","Breaches not investigated","Policies not integrated with HR processes"]}}},
+B2:{label:"B2 – Identity and access control",outcomes:{
+"B2.a":{label:"B2.a – Identity verification, authentication and authorisation",partial:true,obj:"Objective B",prin:"B2 – Identity and access control",
+summary:"You robustly verify, authenticate and authorise access to the network and information systems supporting your essential function(s).",
+ev:["Documented identity verification process for all users prior to access provisioning for NIS-in-scope systems","MFA implementation evidence — [Achieved]: MFA for ALL user access; [Partially achieved]: MFA for privileged access as minimum","Access control policy implementing least privilege — evidence access is limited to minimum necessary","Access review records — [Achieved]: at least every 6 months; [Partially achieved]: at least annually","Evidence all authorised users and systems are individually identified and authenticated — no shared/generic accounts","Individual authentication and authorisation for all remote access to NIS systems","Authentication approach follows current best practice — no legacy protocols, no shared accounts — documented and evidenced"],
+rf:["Unauthorised users able to access NIS systems","Shared or generic accounts in use","No MFA for privileged access","Access not reviewed or limited to minimum necessary"]},
+"B2.b":{label:"B2.b – Device management",partial:true,obj:"Objective B",prin:"B2 – Identity and access control",
+summary:"You fully know and have trust in the devices that are used to access your networks, information systems and data that support your essential function(s).",
+ev:["Policy requiring only corporately owned and managed devices to access NIS-in-scope systems — evidence of enforcement","Evidence privileged operations are performed only from corporately managed devices with appropriate separation from standard user activities","Assessment records for third-party devices/networks before connection to NIS systems","Network Access Control (NAC) or equivalent — physical network connection does not automatically grant access","Process and records for detecting unknown devices on the network","[Achieved] Privileged Access Workstations (PAWs) dedicated solely to privileged operations","[Achieved] Certificate-based device identity management (with OT compensating controls where not feasible per Ofgem supplementary guidance)","[Achieved] Independent assurance of third-party device security; regular scans for unknown devices"],
+rf:["Unmanaged or personal devices can access NIS systems","Physical network connection grants automatic access","No assurance of third-party device security","No detection capability for unknown devices"]},
+"B2.c":{label:"B2.c – Privileged user management",partial:true,obj:"Objective B",prin:"B2 – Identity and access control",
+summary:"You closely manage privileged user access to network and information systems supporting your essential function(s).",
+ev:["Privileged user register for all NIS-in-scope systems — named individuals including third parties — known and managed","Strong authentication (MFA) for all privileged access — for OT environments: risk-assessed approach with compensating controls where MFA not yet feasible (Ofgem supplementary guidance)","Role-based privileged access — access granted only for specific functions, not system-wide","Dedicated separate accounts for privileged activities — logically separated from standard user accounts","Privileged user activity logs reviewed — [Achieved]: routinely reviewed, validated, and recorded offline; [Partially achieved]: at least annually","Joiners/movers/leavers process records — privileged access updated promptly on role/employment changes","Temporary, time-bound access for third-party support — documented and auditable","Physical controls on always-on terminals in control rooms","Logical separation between standard user and privileged roles for same individual"],
+rf:["Unknown or unmanaged privileged accounts","Generic, shared, or default accounts with privileged access","Privileged user list not reviewed within 12 months","No MFA for privileged access","Third-party privileged access not time-bound or monitored"]},
+"B2.d":{label:"B2.d – Identity and access management (IdAM)",partial:true,obj:"Objective B",prin:"B2 – Identity and access control",
+summary:"You closely manage and maintain identity and access control for users, devices and systems accessing the network and information systems supporting your essential function(s).",
+ev:["Documented IdAM procedure with evidence of application — minimum access rights verified and issued; procedure regularly audited","Joiners/movers/leavers process records — access rights updated on role change and revoked on departure","Access rights review records — [Achieved]: at least annually with log correlation against expected activity; [Partially achieved]: regular reviews","All user, device, and system access to NIS systems logged and monitored","[Achieved] Regular review of access logs correlated with other data; alerts on unauthorised access attempts; prompt investigation records"],
+rf:["Access rights not reviewed when users change roles","Active accounts for departed staff","No logging of access to NIS systems","Access reviews not conducted regularly"]}}},
+B3:{label:"B3 – Data security",outcomes:{
+"B3.a":{label:"B3.a – Understanding data",partial:true,obj:"Objective B",prin:"B3 – Data security",
+summary:"You have a good understanding of data important to the operation of your essential function(s), where it is stored, where it travels, and how compromise would adversely impact the essential function(s).",
+ev:["Data catalogue identifying all data important to essential function operation, including data that would assist an attacker","Records of who has access to important data — reviewed and maintained","Documented impact assessments for all relevant scenarios: unauthorised access, modification, deletion, unavailability","Current understanding of data locations, transmission paths, quantity and quality — maintained and reviewed","Inventory of mobile devices and media that hold important data","Evidence of data minimisation — unnecessary copies removed, historic data deleted per retention policy","[Achieved] Impact statements validated regularly (at least annually); documented data links and dependencies"],
+rf:["Unknown data used by or produced in essential function operation","Unidentified access to important data","No impact assessments for data compromise scenarios","Data retained without business need or retention policy"]},
+"B3.b":{label:"B3.b – Data in transit",partial:true,obj:"Objective B",prin:"B3 – Data security",
+summary:"You have protected the transit of data important to the operation of your essential function(s), including transfer to third parties.",
+ev:["Inventory of all data links carrying important data with documented protection measures","Evidence of cryptographic or physical protection on data travelling over non-trusted or openly accessible carriers","[Achieved] Justified confidence in robustness of protection — cryptographic standards review, encryption strength assessment","Alternative transmission paths available where single points of failure exist for important data","Data transfer agreements with third parties covering security requirements"],
+rf:["Unknown data links","Unprotected important data transmitted over non-trusted networks","No alternative paths for critical data transmission","No understanding of which links carry important data"]},
+"B3.c":{label:"B3.c – Stored data",partial:true,obj:"Objective B",prin:"B3 – Data security",
+summary:"You have protected stored soft and hard copy data important to the operation of your essential function(s).",
+ev:["Physical and/or technical controls protecting important stored data from unauthorised access, modification, or deletion","Backup policy and evidence of implementation — backups secured, tested, and accessible for recovery from extreme events","[Achieved] Offline or segregated backups with documented test results; necessary historic/archive data also secured","Evidence cryptographic protections applied with justified confidence in their robustness","Data transferred to less secure systems only as read-only or limited-detail copies"],
+rf:["Unknown location of stored important data","Backups untested, incomplete, or inadequately secured","No controls on important stored data","Backups inaccessible in disaster recovery scenario"]},
+"B3.d":{label:"B3.d – Mobile data",partial:true,obj:"Objective B",prin:"B3 – Data security",
+summary:"You have protected data important to the operation of your essential function(s) on mobile devices.",
+ev:["Inventory of mobile devices holding important data","MDM or equivalent controls — devices under organisational control and configured to best practice","Technical security applied to data on mobile devices (encryption, screen lock, PIN)","Remote wipe capability for all mobile devices holding important data — tested and evidenced","Data minimisation on mobile devices — policy and enforcement evidence","[Achieved] Devices catalogued; automatic data deletion policies in place"],
+rf:["Unknown mobile devices holding important data","Important data on unmanaged devices","No technical security on mobile device data","No remote wipe capability"]},
+"B3.e":{label:"B3.e – Media/equipment sanitisation",partial:false,obj:"Objective B",prin:"B3 – Data security",
+summary:"Before reuse and/or disposal you appropriately sanitise devices, equipment and removable media holding data important to the operation of your essential function(s).",
+ev:["Documented sanitisation policy and procedure for all devices, equipment, and removable media holding important data","Records/certificates of sanitisation for all disposed or repurposed assets — linked to asset catalogue","Evidence of use of assured sanitisation products or services (NCSC-approved methods or equivalent)","Asset tracking confirming all storage-bearing devices are identified and tracked through disposal","Audit trail linking disposed assets to sanitisation records"],
+rf:["Any device disposed of or reused without sanitisation","No tracking of devices containing important data","No sanitisation records or certificates","Non-assured sanitisation methods used"]}}},
+B4:{label:"B4 – System security",outcomes:{
+"B4.a":{label:"B4.a – Secure by design",partial:true,obj:"Objective B",prin:"B4 – System security",
+summary:"You design security into the network and information systems that support the operation of your essential function(s), minimising the attack surface.",
+ev:["Security architecture documentation with appropriate design expertise — architecture diagrams, design review records","Network segmentation/zoning documentation showing NIS systems segregated from business/IT (Ofgem supplementary: zones and conduits per IEC 62443)","Evidence internet services are not accessible from NIS-critical systems","Boundary defence controls at interfaces with external organisations — documented and tested","Simple, documented data flows between NIS systems to support security monitoring","Content-based attack mitigations for all inputs to NIS systems (data transformation, deep inspection)","System design documentation confirming design supports easy recovery","[Achieved] Physical and technical segregation with independent user administration and network infrastructure for most critical systems","[Achieved] Physical security zones mapped to network security zones (cross-reference E1.b)"],
+rf:["NIS systems not segregated from other systems","Internet accessible from NIS-critical systems","Complex data flows making monitoring difficult","Remote/third-party access bypassing network controls"]},
+"B4.b":{label:"B4.b – Secure configuration",partial:true,obj:"Objective B",prin:"B4 – System security",
+summary:"You securely configure the network and information systems that support the operation of your essential function(s).",
+ev:["Documented secure baseline build standards for all asset types in NIS scope — servers, workstations, network devices, OT/ICS devices","Configuration compliance evidence — consistent application of secure configurations across same environment types","Change management records — configuration changes approved and documented","All generic, shared, default, and built-in accounts removed or disabled — evidence records","Software verification and installation control — only permitted software can be installed","[Achieved] All platforms conform to defined baseline; regular validation of expected settings; standard users cannot change security settings","Configuration records sufficient to rebuild systems from known good state"],
+rf:["No secure baseline configurations defined","Default or shared accounts not removed/disabled","Configuration changes not tracked","No controls on software installation","Standard users can change security-relevant settings"]},
+"B4.c":{label:"B4.c – Secure management",partial:true,obj:"Objective B",prin:"B4 – System security",
+summary:"You manage your organisation's network and information systems that support the operation of your essential function(s) to enable and maintain security.",
+ev:["Evidence NIS systems administered only by authorised privileged users from corporately managed devices with appropriate separation","Up-to-date technical documentation — network diagrams, system documentation, reviewed and updated regularly","Anti-malware controls in place with evidence of operation — technical, procedural, and physical as appropriate for OT environments","Controls to prevent, detect, and remove unauthorised software","[Achieved] Administration only from Privileged Access Workstations dedicated to those operations; documentation securely stored"],
+rf:["Administration from unmanaged or personal devices","Out-of-date or absent technical documentation","No malware prevention or detection controls","No controls on unauthorised software installation"]},
+"B4.d":{label:"B4.d – Vulnerability management",partial:true,obj:"Objective B",prin:"B4 – System security",
+summary:"You manage known vulnerabilities in your network and information systems to prevent adverse impact on your essential function(s).",
+ev:["Vulnerability management policy and process covering NIS scope including OT/ICS systems","Vulnerability tracking records — monitoring of vulnerability disclosures for all software, firmware, hardware in NIS scope","Patching records — externally exposed vulnerabilities mitigated promptly","Records of regular testing (vulnerability scanning, pen testing) with appropriate OT considerations (passive/safe methods)","Documentation of temporary mitigations for unsupported systems and active migration plans","Evidence of maximising use of supported software, firmware, and hardware","[Achieved] All vulnerabilities (not just externally exposed) tracked, prioritised, patched promptly; verified with third-party testing"],
+rf:["No understanding of exposure to known vulnerabilities","Externally exposed vulnerabilities not mitigated promptly","No testing of NIS system vulnerabilities","Unsupported systems with no mitigations or migration plans"]}}},
+B5:{label:"B5 – Resilient networks and systems",outcomes:{
+"B5.a":{label:"B5.a – Resilience preparation",partial:true,obj:"Objective B",prin:"B5 – Resilient networks and systems",
+summary:"You are prepared to restore the operation of your essential function(s) following adverse impact.",
+ev:["Business Continuity and Disaster Recovery plans for NIS-in-scope systems including dependencies — documented and current","All elements required for recovery understood and documented (systems, technologies, interdependencies, recovery order)","BC/DR plans tested for practicality, effectiveness, and completeness — test records with findings and remediation","Use of multiple test methods: tabletop exercises, manual failover, technical testing, red team exercises","Evidence threat intelligence and security awareness feeds into identification of heightened risk — triggering temporary security measures where appropriate"],
+rf:["BC/DR plans not completed or not covering NIS systems","Plans not tested","No understanding of recovery order or interdependencies","Testing only discrete components not full recovery cycle"]},
+"B5.b":{label:"B5.b – Design for resilience",partial:true,obj:"Objective B",prin:"B5 – Resilient networks and systems",
+summary:"You design the network and information systems supporting your essential function(s) to be resilient to cyber security incidents.",
+ev:["Architecture documentation showing logical or physical separation of NIS systems from business systems","Evidence internet services are not accessible from NIS-critical systems","Resource limitation assessment and mitigation records (bandwidth, single network paths, geographic constraints)","[Achieved] Physical and technical segregation with independent user administration and network infrastructure; all resource limitations identified and mitigated","[Achieved] Geographic redundancy documented and implemented (systems replicated, connectivity with alternative physical paths and providers)","Review and update records for dependency, resource, and geographic limitation assessments"],
+rf:["NIS systems on same network as business systems without segregation","Internet accessible from NIS systems","Resource limitations not identified or mitigated","No geographic redundancy assessment"]},
+"B5.c":{label:"B5.c – Backups",partial:true,obj:"Objective B",prin:"B5 – Resilient networks and systems",
+summary:"You hold accessible and secured current backups of data and information needed to recover operation of your essential function(s).",
+ev:["Backup policy covering all data, configuration, software, equipment, processes, and knowledge needed for recovery","Evidence backups are comprehensive and stored securely — including offline or segregated backups accessible from extreme events (e.g. ransomware)","Backup test records showing backups are functional and restorable within required timeframes (RTO/RPO defined and demonstrated)","[Achieved] Comprehensive, automatic, tested technical and procedural backups at secondary sites; all important data backed up, documented, routinely reviewed"],
+rf:["Incomplete backup coverage of NIS systems","Backups not tested","Backups inaccessible in disaster recovery scenario","Recovery within required timeframe not demonstrated"]}}},
+B6:{label:"B6 – Staff awareness and training",outcomes:{
+"B6.a":{label:"B6.a – Cyber security culture",partial:true,obj:"Objective B",prin:"B6 – Staff awareness and training",
+summary:"You develop and maintain a positive cyber security culture.",
+ev:["Executive communication records demonstrating leadership actively promotes cyber security culture","Documented positive security attitudes, behaviours, and expectations appropriate to the organisation","Evidence all staff understand their contribution to NIS security","Reporting channels for security concerns — clearly communicated to all staff with evidence of use","Records showing security concerns raised by staff are treated positively and investigated","[Achieved] Management visibly committed and actively involved; staff routinely report concerns; open culture; cross-functional participation in security improvements"],
+rf:["Staff perceive security as hindering business operations","No clear reporting mechanism for security concerns","Staff fear negative consequences for reporting issues","Leadership not visibly committed to security"]},
+"B6.b":{label:"B6.b – Cyber security training",partial:true,obj:"Objective B",prin:"B6 – Staff awareness and training",
+summary:"The people who support the operation of your essential function(s) are appropriately trained in cyber security.",
+ev:["Training needs analysis and curriculum covering all roles from executive to operational — documented","Evidence of range of training methods: e-learning, classroom, exercises, communications, simulated phishing","Training records for all staff showing completion and refresh cycles","Evidence training programme covers NIS-specific context and OT/ICS security where relevant","[Achieved] Individual training tracked and refreshed at suitable intervals; training regularly evaluated for effectiveness; cyber security information easily accessible"],
+rf:["Teams supporting essential function operation with no cyber security training","Training restricted to specific roles","Incomplete or lacking training records","No OT/ICS-specific security training content"]}}}
+}},
+C:{label:"Objective C – Detecting cyber security events",principles:{
+C1:{label:"C1 – Security monitoring",outcomes:{
+"C1.a":{label:"C1.a – Monitoring coverage",partial:true,obj:"Objective C",prin:"C1 – Security monitoring",
+summary:"The data sources that you include in your monitoring allow for timely identification of security events which might affect the operation of your essential function(s).",
+ev:["Monitoring architecture documentation demonstrating coverage of NIS-in-scope systems","Evidence monitoring is based on understanding of NIS systems, attack methods, and detection requirements — lifecycle documentation per Ofgem supplementary guidance","IoC detection capability on NIS systems — evidence of active detection","User activity monitoring covering agreed list of suspicious or undesirable behaviours","Network traffic monitoring at all boundary points — minimum IP connection logging","OT/ICS-appropriate monitoring (e.g. passive network monitoring) — OT monitoring design and coverage documents","[Achieved] Host-based monitoring and network gateway monitoring; all new systems assessed as monitoring data sources; log data sufficient to reliably detect incidents","[Achieved] Monitoring extended to general health of supporting infrastructure: UPS availability, HVAC, fire detection, emergency power, physical security systems (per Ofgem supplementary guidance)"],
+rf:["No monitoring data collected from NIS systems","No IoC detection capability","No monitoring of network boundary traffic","No user activity monitoring","No OT-specific monitoring"]},
+"C1.b":{label:"C1.b – Securing logs",partial:true,obj:"Objective C",prin:"C1 – Security monitoring",
+summary:"You hold log data securely and grant appropriate access only to accounts with business need.",
+ev:["Log management policy covering access control, retention, integrity, and time synchronisation","Evidence log data cannot be modified or deleted by unauthorised users or attackers — tamper-evident or immutable storage","Controlled access list for log data — only authorised staff with business need; access monitored","Log data synchronised to accurate common time source (NTP) — all log sources covered","[Achieved] Log integrity protection; analysis performed only on copies; all log access actions traceable to unique user; legitimate use policies documented"],
+rf:["Log data modifiable or deletable by unauthorised users","No controlled access list for log data","Logs not time-synchronised","No monitoring of access to log data"]},
+"C1.c":{label:"C1.c – Generating alerts",partial:true,obj:"Objective C",prin:"C1 – Security monitoring",
+summary:"Evidence of potential security incidents contained in your monitoring data is reliably identified and triggers alerts.",
+ev:["Alert rules and signatures configured for NIS systems — evidence of active, functioning alerting","Process for investigating and actioning third-party security software alerts (AV, EDR, IDS)","Evidence logs can be easily queried and searched for investigations","Security alerts prioritised by relevance to essential function — triage process documented","[Achieved] Alerts resolved to network assets in near real-time; logs reviewed near-continuously","Alert testing records demonstrating alerts fire reliably and false positive rates are understood"],
+rf:["Third-party security alerts not investigated","No easy access to logs for investigation","Security alerts not prioritised by essential function relevance","Logs only reviewed infrequently"]},
+"C1.d":{label:"C1.d – Identifying security incidents",partial:true,obj:"Objective C",prin:"C1 – Security monitoring",
+summary:"You contextualise alerts with knowledge of the threat and your systems, to identify those security incidents that require some form of response.",
+ev:["Documented threat intelligence sources with rationale for selection based on DGE sector business needs — sector-specific sources required","Evidence of participation in DGE-sector information sharing: DESNZ industry collaboration, NCSC CISP, sector ISAC or equivalent","IoC and signature updates applied in a timely, risk-based manner — update records","Records of signature updates for all protective technologies (AV, IDS) — applied promptly","[Achieved] Actively selected threat intelligence; feedback shared with threat community; effectiveness of intelligence feeds tracked"],
+rf:["No threat intelligence sources","Signature updates not applied in a timely manner","No sector-specific DGE threat intelligence","No participation in sector information sharing"]},
+"C1.e":{label:"C1.e – Monitoring tools and skills",partial:true,obj:"Objective C",prin:"C1 – Security monitoring",
+summary:"Monitoring staff skills, tools, and roles reflect governance requirements, expected threats, and the complexities of the network or system data they need to use.",
+ev:["Defined monitoring roles with skills requirements — covering analysis, investigation, governance reporting","Evidence monitoring staff have skills for analysis, investigation, and reporting — competency records or training","Evidence monitoring tools process all collected log data from NIS-in-scope systems including OT","Governance reporting processes — monitoring function reports to security directors, board, for NIS compliance","OT/ICS monitoring expertise evidenced — monitoring staff understand operational environments they protect","[Achieved] Staff empowered to investigate non-standard threats; tools drive new log collection; staff aware of essential function context and prioritise accordingly","For outsourced/MSSP: evidence MSSP has appropriate OT expertise and governance/reporting arrangements defined"],
+rf:["No dedicated monitoring function","Monitoring tools only processing fraction of collected log data","Staff unable to follow required workflows","Monitoring staff unaware of essential function context","No OT/ICS monitoring expertise"]}}},
+C2:{label:"C2 – Proactive security event discovery",outcomes:{
+"C2.a":{label:"C2.a – System abnormalities for attack detection",partial:false,obj:"Objective C",prin:"C2 – Proactive security event discovery",
+summary:"You define examples of abnormalities in system behaviour that provide practical ways of detecting malicious activity that is otherwise hard to identify.",
+ev:["Documented baseline of normal system behaviour for NIS-in-scope systems — which systems communicate, expected traffic patterns, normal OT process behaviour","Defined catalogue of system abnormalities that would indicate malicious activity — informed by past attacks and threat intelligence","Evidence abnormality definitions cover OT/ICS-specific indicators (e.g. unexpected engineering commands, unusual process values, out-of-hours access to control systems)","Evidence abnormality definitions are technically implemented in monitoring tools (SIEM rules, OT monitoring platform)","Abnormality definitions updated to reflect changes in NIS systems and current threat intelligence"],
+rf:["Normal system behaviour not documented or understood","No defined abnormalities to search for","Abnormality definitions not updated as systems or threats change","No OT-specific system behaviour understanding"]},
+"C2.b":{label:"C2.b – Proactive attack discovery",partial:false,obj:"Objective C",prin:"C2 – Proactive security event discovery",
+summary:"You use an informed understanding of more sophisticated attack methods and of normal system behaviour to monitor proactively for malicious activity.",
+ev:["Evidence of routine, proactive searches for system abnormalities on NIS-in-scope systems — threat hunt programme documentation","Reports or records generated from proactive abnormality searching — hunt activity logs","Evidence of justified confidence in effectiveness of proactive searches — validated through exercises, red/purple team, or equivalent","Threat hunting or anomaly detection covering OT/ICS environment-specific indicators","Evidence searches extend to DGE-sector-specific attack techniques (e.g. energy sector MITRE ATT&CK for ICS TTPs)"],
+rf:["No routine proactive searches for system abnormalities","Reliance solely on signature-based detection","No confidence measure or validation of proactive detection effectiveness","No threat hunting in OT/ICS environment"]}}}
+}},
+D:{label:"Objective D – Minimising the impact of cyber security incidents",principles:{
+D1:{label:"D1 – Response and recovery planning",outcomes:{
+"D1.a":{label:"D1.a – Response plan",partial:true,obj:"Objective D",prin:"D1 – Response and recovery planning",
+summary:"You have an up-to-date incident response plan that is grounded in a thorough risk assessment and covers a range of incident scenarios.",
+ev:["Documented incident response plan (IRP) explicitly covering essential function(s) — not just a generic IT incident plan","IRP based on risk assessment of NIS systems — traceability between risks and response procedures","IRP covers full incident lifecycle: detection, triage, containment, eradication, recovery, reporting, lessons learned","IRP includes NIS regulatory notification procedures: 72-hour notification to Ofgem, 30-day handling reports — these are mandatory compliance requirements","IRP includes roles, responsibilities, escalation paths, and internal/external communication procedures","IRP integrated with supply chain response plans and supporting infrastructure dependencies","IRP current and version-controlled — review dates and change records","[Achieved] IRP covers both known attack patterns and previously unseen attacks; integrated with wider organisational BC plans; communicated to all involved business areas"],
+rf:["No documented incident response plan","Plan does not cover essential function(s)","Plan not understood by relevant staff","No NIS regulatory notification procedures in plan — CRITICAL compliance gap","Plan not integrated with BC/DR or supply chain response"]},
+"D1.b":{label:"D1.b – Response and recovery capability",partial:false,obj:"Objective D",prin:"D1 – Response and recovery planning",
+summary:"You have the capability to enact your incident response plan, including effective limitation of impact on the operation of your essential function(s).",
+ev:["Resource plan identifying skills and resources needed for incident response — arrangements in place","Defined response team with documented skills, knowledge, and authority to act during incidents","Evidence of key role duplication — backup personnel for all critical response roles","Knowledge sharing records — operational delivery knowledge not held by single individuals","Back-up mechanisms for continued essential function operation during an incident (possibly at reduced capacity)","Arrangements for external specialist cyber incident response support (e.g. CREST-certified retainer contracts)","Evidence response team members are empowered to make and implement decisions during incidents"],
+rf:["Inadequate resources to implement response plan","Response team unable to make or enact decisions","No backup mechanisms for essential function continuity during incident","Single points of failure in response capability","No external incident response support arrangements"]},
+"D1.c":{label:"D1.c – Testing and exercising",partial:false,obj:"Objective D",prin:"D1 – Response and recovery planning",
+summary:"Your organisation carries out exercises to test response plans, using past incidents and scenarios that draw on threat intelligence and your risk assessment.",
+ev:["Exercise programme with regular, scheduled exercises — frequency and types documented","Exercise scenarios drawing on real DGE-sector incidents, current threat intelligence, and OES risk assessment — scenarios documented and reviewed","Evidence exercises test all parts of response cycle including restoration of normal essential function levels","Exercise findings documented and used to refine response plans and security measures — improvement tracking","Range of exercise types evidenced: tabletop, live/functional, technical failover, red team"],
+rf:["No regular incident response exercises","Exercises only test discrete components not full response cycle","Exercise outputs not fed into improvements","Scenarios not threat-informed or sector-relevant"]}}},
+D2:{label:"D2 – Lessons learned",outcomes:{
+"D2.a":{label:"D2.a – Incident root cause analysis",partial:false,obj:"Objective D",prin:"D2 – Lessons learned",
+summary:"When an incident occurs, steps must be taken to understand its root causes and ensure appropriate remediating action is taken.",
+ev:["Documented root cause analysis (RCA) process — applied routinely following incidents","RCA reports from past incidents covering both technical vulnerabilities and organisational/process issues","Evidence all relevant incident data (logs, communications, system state) is preserved and made available to RCA team","Evidence RCA is comprehensive — governance, process, human factors as well as technical","RCA outputs linked to remediation actions tracked to completion"],
+rf:["Incidents not resolved to root cause","No formal RCA process","RCA covers only technical aspects","Not all relevant incident data available to analysis team"]},
+"D2.b":{label:"D2.b – Using incidents to drive improvements",partial:false,obj:"Objective D",prin:"D2 – Lessons learned",
+summary:"Your organisation uses lessons learned from incidents to improve your security measures.",
+ev:["Documented incident review/lessons learned policy and process","Records of lessons learned covering: reporting, roles, governance, skills, organisational processes, and technical aspects","Evidence improvements are prioritised — highest priority actions completed quickly","Evidence lessons learned are fed to senior management and incorporated into risk management and NIS Annual Reporting","Evidence response plans are updated and retested following lessons learned","Continuous improvement cycle — lessons feeding back into NIS Annual Report"],
+rf:["Lessons learned not captured or limited in scope","Improvements not implemented or not prioritised","Lessons learned not fed to senior management","Response plans not updated following incidents"]}}}
+}},
+E:{label:"Objective E – Physical security (DGE supplement)",objE:true,principles:{
+E1:{label:"E1 – Physical security of network and information systems",outcomes:{
+"E1.a":{label:"E1.a – Governance and risk management for physical security",partial:false,obj:"Objective E (DGE)",prin:"E1 – Physical security",objE:true,
+summary:"You manage your physical and cyber security risks in an integrated manner and your physical and cyber-security risk management processes are mutually supporting.",
+ev:["Board-level individual with documented accountability for physical security of sites hosting NIS-in-scope systems — named in RACI or governance documentation (mirrors A1.a requirement but specifically for physical security of NIS)","Documented RACI or roles/responsibilities framework integrating both physical and cyber security roles relevant to NIS — maintained as part of the security management system","Register of all facilities (manned and unmanned) containing NIS-in-scope systems — demonstrating OES awareness of all relevant sites","Within that register: identification of specific zones/areas requiring enhanced physical access controls — control rooms, equipment rooms, server rooms, communications rooms","Physical security risk assessments explicitly documenting risks of unauthorised physical access to NIS components — with impact assessments reflecting consequences for the essential service","Risk assessments may be conducted by facility type/group (Ofgem accepts this for operators with large numbers of remote sites) — documented sampling rationale required","Linkage between physical security risk assessments and the NIS risk register and improvement plan — physical risks treated as NIS risks","Evidence of engagement with NPSA: for CNI-designated sites — established contact with a named NPSA security advisor; for non-CNI sites — engagement with relevant NPSA sector forum and access to NPSA extranet","Physical and cyber security management systems are mutually supporting — evidence of joint governance, shared processes, or integrated policies covering overlapping controls (e.g. access control systems, CCTV that are both IT-networked and cyber security relevant)","Physical security objectives relating to NIS explicitly referenced in one or both of the cyber and physical security management systems"],
+rf:["No board-level individual accountable for physical security of NIS-hosting sites","No risk assessment covering unauthorised physical access to NIS components","No security management system objective for physical security of NIS","Physical and cyber security managed in complete isolation — no integration","No register of facilities and critical zones hosting NIS-in-scope systems","No NPSA engagement — this is a specific and testable Ofgem requirement"]},
+"E1.b":{label:"E1.b – Designing and implementing physical security controls",partial:false,obj:"Objective E (DGE)",prin:"E1 – Physical security",objE:true,
+summary:"You have referenced relevant NPSA physical security guidance when designing and implementing controls to protect NIS-in-scope network and information systems from unauthorised physical access.",
+ev:["Confirmation that relevant NPSA physical security advice and guidance (npsa.gov.uk and NPSA extranet) has been consulted when designing and implementing physical security controls for NIS-hosting sites — Ofgem uses the NPSA website as its primary reference when assessing this outcome","Documentation showing how NPSA guidance has been applied — design decision records referencing NPSA sources, project records, or security design review outputs citing NPSA guidance","Identification of all IT-networked physical security systems (electronic access control, CCTV/video management, intruder detection) that the cyber security management system relies on — these must be included in the NIS scope","Evidence in NIS scope documentation that IT-networked physical security systems are listed and managed for cyber security (vulnerability management, configuration management, access control applied)","For new projects implementing IT-networked physical security systems: evidence devices are assured under the CAPSS (Cyber Assurance of Physical Security Systems) scheme (joint NPSA/NCSC) or recognised equivalent — procurement records or CAPSS certificates","Zone mapping documentation showing alignment between physical security zones and network security zones — critical OT networks physically housed in areas with enhanced physical security exceeding less critical systems","Network diagrams overlaid with physical security zone boundaries — demonstrating mutual support between physical and cyber security architecture"],
+rf:["No reference to NPSA guidance when designing or implementing physical security controls","IT-networked physical security systems (access control, CCTV) not in NIS scope","New physical security system deployments not assessed against CAPSS scheme or equivalent","No alignment between physical security zones and network security zones"]}}},
+E2:{label:"E2 – Broader resilience risks",outcomes:{
+"E2.a":{label:"E2.a – Broader resilience risks",partial:false,obj:"Objective E (DGE)",prin:"E2 – Broader resilience risks",objE:true,
+summary:"Proportionate and appropriate control measures are in place to manage the risks to network and information system security arising from non-malicious hazards — accidents, failures, and environmental factors.",
+ev:["Risk assessments for NIS-in-scope systems explicitly covering non-malicious hazards — going beyond cyber and physical tampering to address all of the following categories:","  1. Loss of power — mains failure, UPS failure, generator failure, dependencies on power infrastructure","  2. Hardware failure with long lead-times for replacement — especially OT/ICS components with limited supply chains","  3. Software failures — unexpected behaviour of control systems software and firmware","  4. Hardware failure and inability to procure replacements due to obsolescence — OT equipment no longer manufactured","  5. Accidental physical damage — severed network cables, damage during maintenance, vehicle impact","  6. Environmental hazards — fire; flooding from plant/services malfunction (e.g. inadvertent fire suppression activation); HVAC failure; extreme temperature","Controls in place for each identified broader resilience risk — evidence of active and effective risk management, not just risk identification","NIS improvement plan actions responding to broader resilience risks requiring treatment — linkage between identified risks and mitigations","Monitoring programme extended to cover general health and availability of NIS assets and supporting infrastructure: UPS availability, HVAC status, emergency power failover, fire detection/suppression status for server/equipment rooms, physical security system functioning — per Ofgem supplementary guidance","Cross-reference between E2.a broader resilience risk assessments and BC/DR plans (B5.a) and physical security risk assessments (E1.a) — demonstrating an integrated 'all-risks' engineering approach","Reference to NPSA guidance for relevant non-malicious hazards where applicable (npsa.gov.uk)"],
+rf:["Risk assessments limited to cyber and malicious physical risks — broader resilience hazards not considered","Power supply, hardware failure, environmental hazards not addressed in NIS risk assessments","No controls or improvement plan actions for identified broader resilience risks","Monitoring programme does not extend to supporting infrastructure health","Broader resilience risks siloed in separate HSE or facilities management processes not linked to NIS risk register"]}}}}
+}
+};
+
+function buildOptions(selId) {
+  const sel = document.getElementById(selId);
+  sel.innerHTML = '<option value="">— Select an outcome —</option>';
+  for(const [oKey, obj] of Object.entries(DATA)) {
+    const og = document.createElement('optgroup');
+    og.label = obj.label;
+    for(const [pKey, prin] of Object.entries(obj.principles)) {
+      for(const [outKey, out] of Object.entries(prin.outcomes)) {
+        const o = document.createElement('option');
+        o.value = outKey;
+        o.textContent = out.label;
+        og.appendChild(o);
+      }
+    }
+    sel.appendChild(og);
+  }
+}
+
+function getOutcome(id) {
+  for(const obj of Object.values(DATA))
+    for(const prin of Object.values(obj.principles))
+      for(const [k,v] of Object.entries(prin.outcomes))
+        if(k===id) return v;
+  return null;
+}
+
+function renderEvidence() {
+  const id = document.getElementById('sel-ev').value;
+  const el = document.getElementById('ev-content');
+  if(!id){el.innerHTML='';return;}
+  const out = getOutcome(id);
+  if(!out){el.innerHTML='';return;}
+  const objTag = out.objE ? '<span class="obj-e-badge">Objective E — DGE supplement</span>' : '';
+  let html = `<div class="out-hdr">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div>
+        <div class="out-id">${id}${objTag}</div>
+        <div class="out-name">${out.label.replace(id+' – ','')}</div>
+        <div class="out-sum">${out.summary}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-size:10px;color:var(--color-text-tertiary);margin-bottom:3px;text-transform:uppercase;letter-spacing:0.5px">Partial achievement</div>
+        <span class="badge ${out.partial?'b-par':'b-nr'}">${out.partial?'Available':'Not available'}</span>
+      </div>
+    </div>
+    <div class="out-meta">${out.obj} &rarr; ${out.prin}</div>
+  </div>
+  <div class="card">
+    <div class="sec-title">Evidence expected to demonstrate compliance</div>
+    <div class="info-box" style="margin-bottom:10px">Evidence must demonstrate that security and resilience outcomes are being achieved proportionate to risk. This is outcome-based assessment — not a tick-box checklist. Expert judgement is required.</div>`;
+  out.ev.forEach((e,i)=>{
+    html+=`<div class="ev-item"><span class="ev-num">${String(i+1).padStart(2,'0')}</span><span>${e}</span></div>`;
+  });
+  html+=`</div><div class="card"><div class="sec-title">Indicators likely to result in not achieved</div>`;
+  out.rf.forEach(r=>{
+    html+=`<div class="rf-item"><span style="min-width:16px;font-size:12px">&#9651;</span><span>${r}</span></div>`;
+  });
+  html+=`</div>`;
+  if(out.partial) html+=`<div class="partial-note"><strong style="font-size:11px;letter-spacing:0.5px;text-transform:uppercase">Partially achieved note:</strong> This outcome supports a Partially Achieved assessment. Some evidence items above are specifically required for Achieved level only. Partial achievement must deliver specific, worthwhile security benefits — not merely doing something vaguely relevant.</div>`;
+  else html+=`<div class="info-box" style="border-color:var(--color-border-tertiary)"><strong style="font-size:11px;font-family:var(--font-mono)">Binary assessment:</strong> This outcome cannot be assessed as Partially Achieved per CAF guidance. It must be assessed as either Achieved or Not Achieved.</div>`;
+  el.innerHTML=html;
+}
+
+function syncGapOutcome() {
+  const id = document.getElementById('sel-gap').value;
+  const form = document.getElementById('gap-form');
+  document.getElementById('gap-result').innerHTML='';
+  if(!id){form.style.display='none';return;}
+  const out = getOutcome(id);
+  if(!out){form.style.display='none';return;}
+  const ss = document.getElementById('gap-status');
+  ss.innerHTML='<option value="achieved">Achieved</option>';
+  if(out.partial) ss.innerHTML+='<option value="partially">Partially Achieved</option>';
+  ss.innerHTML+='<option value="not-achieved">Not Achieved</option><option value="not-relevant">Not Relevant</option>';
+  form.style.display='block';
+}
+
+function runGap() {
+  const id = document.getElementById('sel-gap').value;
+  const out = getOutcome(id);
+  const status = document.getElementById('gap-status').value;
+  const rat = document.getElementById('gap-rat').value.trim();
+  const ev = document.getElementById('gap-ev').value.trim();
+  if(!out||!rat){alert('Please enter your compliance rationale.');return;}
+  const btn = document.getElementById('run-btn');
+  btn.disabled=true; btn.textContent='Analysing...';
+  setTimeout(()=>{
+    const result = analyse(out, id, status, rat, ev);
+    renderResult(result, status);
+    btn.disabled=false; btn.textContent='Run gap analysis \u2197';
+  },500);
+}
+
+function analyse(out, id, status, rat, ev) {
+  const combined = (rat+' '+ev).toLowerCase();
+  const has = (...terms) => terms.some(t=>combined.includes(t.toLowerCase()));
+  const wc = combined.split(/\s+/).length;
+  const S=[],G=[],P=[],A=[];
+  if(wc<30){G.push('Insufficient detail provided. Please expand your rationale and evidence description with specific examples.');A.push('Provide document names, dates, system/tool names, process descriptions, test records, and specific examples of controls in place.');return{S,G,P,A,sum:'Insufficient information to perform gap analysis.'};}
+
+  // Objective A
+  if(id==='A1.a'){
+    has('board','board-level')?S.push('Board-level engagement with NIS security appears to be referenced.'):G.push('No clear evidence of board-level oversight. A named board-level individual and regular board security discussions are required.');
+    has('policy','policies')?S.push('Security policy documentation referenced.'):G.push('No board-approved security policy evidenced.');
+    has('minutes','agenda','paper','briefing')?S.push('Board governance artefacts referenced (minutes/papers).'):G.push('No evidence of regular board security discussions — minutes, papers, or agenda items needed.');
+    has('accountab','named','ciso','responsible')?S.push('Named accountability for security referenced.'):G.push('No named board-level accountable individual evidenced.');
+    if(status==='achieved'&&!has('communicat','cascade','disseminat'))G.push('For Achieved: evidence must show board direction is communicated to risk decision-makers across the organisation.');
+    A.push('Provide board meeting minutes showing NIS security as a standing agenda item.');
+    A.push('Document the named board-level individual accountable for NIS security in governance documentation.');
+  }
+  if(id==='A1.b'){
+    has('nro','nis responsible','responsible officer')?S.push('NIS Responsible Officer (NRO) role referenced — mandatory under Ofgem NIS Guidance v3.0.'):G.push('No NRO or DNRO referenced. These are mandatory roles under Ofgem NIS Guidance v3.0 and must be registered with Ofgem and DESNZ.');
+    has('raci','roles and responsibilities','responsibilities')?S.push('Roles and responsibilities framework referenced.'):G.push('No documented roles and responsibilities framework. A RACI or equivalent covering all levels is required.');
+    has('authority','resource','budget')?S.push('Resources and authority for security roles referenced.'):G.push('No evidence that security role-holders have adequate authority, time, and resources.');
+    A.push('Confirm NRO and DNRO are appointed and contact details registered with Ofgem and DESNZ.');
+    A.push('Provide security RACI showing all roles with named post-holders.');
+  }
+  if(id==='A1.c'){
+    has('risk appetite','tolerance','appetite')?S.push('Risk appetite statement referenced.'):G.push('No risk appetite statement evidenced. Sufficient granularity to guide operational risk decisions is required.');
+    has('governance','committee','escalat','delegat')?S.push('Risk governance and escalation mechanisms referenced.'):G.push('No risk governance structure evidenced. Show how risk decisions are made, delegated, and escalated.');
+    has('register','risk register')?S.push('Risk register referenced.'):G.push('No risk register evidenced. A maintained risk register with named owners and decision records is required.');
+    !has('ot','operational technology','engineering')&&P.push('No IT/OT risk coordination evidenced. In DGE sector, integrated risk management across IT and OT is essential.');
+    A.push('Provide the risk appetite statement approved at senior management level.'); A.push('Provide risk register extracts with named owners, assessed status, and decision records.');
+  }
+  if(id==='A2.a'){
+    has('methodology','framework','isa 62443','iso 27005','nist')?S.push('Risk management methodology or framework referenced.'):G.push('No recognised risk management methodology evidenced. Ofgem expects alignment to recognised standards (ISA 62443-3-2, NIST RMF, ISO 27005).');
+    has('threat intelligence','threat analysis','threat')?S.push('Threat-informed risk assessments referenced.'):G.push('No threat-informed risk assessments evidenced. Risk assessments must be based on clearly defined threat assumptions relevant to the DGE sector.');
+    has('register','risk register','risk assessment')?S.push('Risk register or risk assessment process referenced.'):G.push('No risk register or formal risk assessment process evidenced.');
+    !has('ot','scada','ics','control system')&&G.push('No OT/ICS systems referenced in risk scope. SCADA, DCS, RTUs, protection systems are typically core to DGE NIS scope and must be assessed.');
+    has('review','updated','dynamic')?S.push('Risk review and update process referenced.'):G.push('No evidence risk assessments are regularly reviewed or updated.');
+    if(status==='achieved'&&!has('sector','dge','cni'))G.push('For Achieved: detailed sector-specific and CNI-level threat analysis is required — not just generic threats.');
+    A.push('Document risk methodology and evidence alignment to a recognised standard.'); A.push('Provide risk register extracts covering OT/ICS systems with threats, vulnerabilities, impacts, and owners.');
+  }
+  if(id==='A2.b'){
+    has('assurance strategy','assurance programme','assurance plan')?S.push('Assurance Strategy or Programme Plan referenced — mandatory under Ofgem NIS Guidance v3.0 Part E.'):G.push('No Assurance Strategy or Assurance Programme Plan evidenced. These are mandatory requirements under Ofgem NIS Guidance v3.0 Part E.');
+    has('pen test','penetration','audit','exercise','red team')?S.push('Assurance activities referenced.'):G.push('No assurance activities evidenced. A range of methods appropriate to risk and OT context is required.');
+    has('remediat','finding','deficiency')?S.push('Remediation of assurance findings referenced.'):G.push('No evidence deficiencies identified through assurance are remediated.');
+    !has('8 week','submit','ofgem')&&G.push('No reference to Assurance Activity Report submission to Ofgem. Reports must be submitted within 8 weeks of completion under NIS Guidance v3.0.');
+    A.push('Develop and document your Assurance Strategy.'); A.push('Submit Assurance Activity Reports to Ofgem within 8 weeks of completion.');
+  }
+  if(id==='A3.a'){
+    has('inventory','asset register','asset list')?S.push('Asset inventory referenced.'):G.push('No asset inventory evidenced. A comprehensive, up-to-date inventory of all NIS-in-scope assets is required.');
+    !has('ot','scada','ics','control system')&&G.push('No OT/ICS assets evidenced in scope. SCADA, DCS, RTUs, PLCs, protection systems are typically core to DGE NIS scope.');
+    has('owner','assigned')?S.push('Asset ownership referenced.'):G.push('No asset owners evidenced. Each asset requires a named responsible owner.');
+    !has('dependen','supporting infrastructure','power','cooling')&&G.push('No supporting infrastructure dependencies (power, cooling, communications) evidenced in asset inventory.');
+    A.push('Provide comprehensive asset inventory mapped to NIS Scope viewpoints including OT/ICS assets and supporting infrastructure.');
+  }
+  if(id==='A4.a'){
+    has('supply chain','supplier','third party','third-party')?S.push('Supply chain and third-party management referenced.'):G.push('No supply chain risk management evidenced. A Dependencies Viewpoint covering all external dependencies is required under Ofgem Part A.');
+    has('contract','security obligation')?S.push('Contractual security obligations referenced.'):G.push('No security obligations in contracts evidenced.');
+    !has('sub-contract','subcontract')&&G.push('No sub-contractor visibility evidenced. Full supply chain including sub-contractors must be understood.');
+    if(status==='achieved'&&!has('nation','sophisticated','subversion'))G.push('For Achieved: supply chain risk assessment must consider sophisticated/state-level subversion threats including supplier nationality.');
+    A.push('Provide supply chain map (Dependencies Viewpoint) identifying all suppliers and sub-contractors.'); A.push('Provide evidence of security obligations in relevant contracts.');
+  }
+  // Objective B
+  if(id==='B1.a'){
+    has('policy','policies','procedure')?S.push('Security policies and procedures referenced.'):G.push('No security policy documentation evidenced.');
+    has('review','updated','version','annual')?S.push('Policy review process referenced.'):G.push('No evidence of regular policy review cycle.');
+    !has('nis','regulation','regulatory','ofgem')&&P.push('No explicit reference to NIS regulatory compliance in policies. Policies should document specific regulatory compliance requirements.');
+    A.push('Ensure policy suite covers governance, risk management, technical security, and NIS regulatory compliance.'); A.push('Evidence regular review cycles and updates following incidents or significant change.');
+  }
+  if(id==='B1.b'){
+    has('audit','compliance monitor','check')?S.push('Policy compliance monitoring referenced.'):G.push('No policy compliance monitoring evidenced.');
+    has('training','awareness')?S.push('Staff awareness and training referenced.'):G.push('No evidence staff are aware of and trained on their policy responsibilities.');
+    has('breach','violation','investigat')?S.push('Policy breach investigation process referenced.'):G.push('No policy breach investigation process evidenced.');
+    !has('hr','joiner','leaver','mover')&&G.push('No integration with HR processes (joiners/movers/leavers, trustworthiness assessments) evidenced.');
+    A.push('Provide compliance monitoring records and breach investigation logs with trend analysis and corrective actions.');
+  }
+  if(id==='B2.a'){
+    has('mfa','multi-factor','two-factor','2fa')?S.push('Multi-factor authentication referenced.'):(status==='achieved'?G.push('For Achieved: MFA required for ALL user access to NIS systems. No MFA evidence found.'):G.push('For Partially Achieved: MFA required at minimum for privileged access. No MFA evidence found.'));
+    has('least privilege','minimum access','minimum necessary')?S.push('Least privilege access principle referenced.'):G.push('No least privilege access controls evidenced.');
+    has('review','access review','annual','6 month')?S.push('Access review process referenced.'):G.push('No periodic access reviews evidenced. Required: at least every 6 months (Achieved) or annually (Partially Achieved).');
+    !has('remote access','vpn','remote')&&G.push('No evidence of controls for remote access to NIS systems. Individual authentication and authorisation for all remote access is required.');
+    A.push('Provide evidence of MFA implementation, access review records, and identity verification process.');
+  }
+  if(id==='B2.b'){
+    has('managed device','corporately owned','corporate device')?S.push('Managed device controls referenced.'):G.push('No evidence only corporately owned/managed devices access NIS systems.');
+    has('paw','privileged access workstation','jump server')?(S.push('Dedicated privileged access devices referenced.')):(status==='achieved'?G.push('For Achieved: Privileged Access Workstations (PAWs) are required for privileged operations.'):P.push('Consider implementing PAWs to meet Achieved level.'));
+    !has('nac','network access control','certificate','802.1x')&&G.push('No Network Access Control evidenced. Physical network connection must not automatically grant access.');
+    A.push('Evidence only managed devices can access NIS systems.'); A.push('Document third-party device security assessment process.');
+  }
+  if(id==='B2.c'){
+    has('privileged user','privileged access','admin account')?S.push('Privileged user management referenced.'):G.push('No privileged user management controls evidenced. All privileged access must be individually identified and managed.');
+    has('mfa','multi-factor','strong authentication')?S.push('Strong authentication for privileged access referenced.'):G.push('No strong authentication (MFA) for privileged access evidenced. This is a mandatory requirement.');
+    has('review','audit','log')&&has('privileged')?S.push('Privileged user activity review/monitoring referenced.'):G.push('No privileged user activity monitoring evidenced.');
+    !has('joiner','leaver','mover','jml')&&G.push('No JML process for privileged access evidenced. Privileged access must be updated promptly on role or employment changes.');
+    A.push('Provide privileged user register and evidence of MFA, dedicated accounts, and regular activity review.'); A.push('Provide JML process records and time-bound third-party access records.');
+  }
+  if(id==='B2.d'){
+    has('iam','idm','identity management','provisioning')?S.push('IdAM process referenced.'):G.push('No IdAM process evidenced. A robust procedure to verify users and issue minimum access rights is required.');
+    has('leaver','revoke','deactivate')&&has('access')?S.push('Access revocation for leavers referenced.'):G.push('No evidence access is revoked when users leave. Active accounts for departed staff is a significant compliance gap.');
+    has('log','monitor','audit')&&has('access')?S.push('Access logging and monitoring referenced.'):G.push('No evidence access to NIS systems is logged and monitored.');
+    if(status==='achieved'&&!has('correlat','unauthorised','alert','investigate'))G.push('For Achieved: access logs must be correlated with expected activity and alerts generated for unauthorised access attempts.');
+    A.push('Provide IdAM process documentation and access review records.'); A.push('Provide JML process records and access monitoring evidence.');
+  }
+  if(id==='B3.a'){
+    has('data catalogue','data register','data inventory')?S.push('Data catalogue or inventory referenced.'):G.push('No data catalogue evidenced. All data important to essential function operation must be identified and catalogued.');
+    has('impact','consequence','compromise','unavailab')?S.push('Data impact assessments referenced.'):G.push('No data impact assessments evidenced (what happens if data is compromised/unavailable).');
+    !has('mobile','removable media')&&G.push('No mobile devices and removable media identified as holding important data.');
+    A.push('Develop a data catalogue covering all important data and data that would assist an attacker.'); A.push('Document impact assessments for all data compromise scenarios.');
+  }
+  if(id==='B3.e'){
+    has('sanitise','sanitization','sanitisation','erase','wipe','destroy','disposal')?S.push('Data sanitisation referenced.'):G.push('No data sanitisation evidenced. ALL devices holding important data must be sanitised before reuse or disposal.');
+    has('record','certificate','log','track')?S.push('Sanitisation records referenced.'):G.push('No sanitisation records or certificates evidenced. Records must be maintained for all disposed/reused assets.');
+    !has('assured','ncsc','certified')&&G.push('For Achieved: sanitisation must use an assured product or service. NCSC provides guidance on approved sanitisation methods.');
+    A.push('Implement and evidence a sanitisation process for all devices, linked to your asset catalogue.'); A.push('Use NCSC-approved or equivalent assured sanitisation products/services and document this.');
+  }
+  if(id==='B4.a'){
+    has('segment','segregat','zone','dmz','vlan')?S.push('Network segmentation and security zones referenced.'):G.push('No network segmentation evidenced. NIS systems must be segregated from business/IT systems.');
+    has('internet')&&has('no internet','not accessible','isolated','air gap')?S.push('Internet access blocked from NIS systems confirmed.'):(has('internet')?P.push('Internet access mentioned in context of NIS systems — confirm internet is NOT accessible from NIS-critical systems.'):G.push('No evidence internet access is blocked from NIS-critical systems.'));
+    has('boundary','firewall','acl')?S.push('Boundary defence controls referenced.'):G.push('No boundary defence controls evidenced.');
+    if(status==='achieved'&&!has('separate','physical','independent','dedicated'))G.push('For Achieved: NIS systems should be physically and technically segregated with independent user administration and network infrastructure.');
+    A.push('Provide network architecture diagram showing security zones and NIS system segregation.'); A.push('Evidence internet services are not accessible from NIS-critical systems.');
+  }
+  if(id==='B4.b'){
+    has('baseline','hardening','secure build','configuration standard')?S.push('Secure baseline configuration standards referenced.'):G.push('No secure baseline configuration standards evidenced.');
+    has('default account','shared account','generic account','removed','disabled')?S.push('Management of default/shared/generic accounts referenced.'):G.push('No evidence default, shared, or generic accounts have been removed or disabled. This is a critical security requirement.');
+    has('change management','change control','configuration management')?S.push('Change and configuration management process referenced.'):G.push('No configuration change management evidenced.');
+    A.push('Provide secure baseline standards for all NIS asset types including OT/ICS devices.'); A.push('Provide evidence of default/generic account removal and configuration change management records.');
+  }
+  if(id==='B4.c'){
+    has('documented','documentation','diagram','network diagram')?S.push('Technical documentation referenced.'):G.push('No up-to-date technical documentation evidenced. Current network diagrams and system documentation are required.');
+    has('malware','anti-malware','antivirus','edr')?S.push('Anti-malware controls referenced.'):G.push('No anti-malware controls evidenced. Appropriate technical, procedural, and physical measures for OT environments are required.');
+    A.push('Maintain up-to-date technical documentation for all NIS-in-scope systems.'); A.push('Evidence anti-malware controls appropriate for both IT and OT environments.');
+  }
+  if(id==='B4.d'){
+    has('patch','patching','vulnerability management')?S.push('Vulnerability/patch management process referenced.'):G.push('No vulnerability management process evidenced.');
+    has('track','monitor','cve','disclosure')?S.push('Vulnerability tracking and monitoring referenced.'):G.push('No tracking of vulnerability disclosures for NIS systems evidenced.');
+    has('unsupported','end of life','eol','legacy','migration')?S.push('Legacy/unsupported system management referenced.'):G.push('No management of unsupported systems evidenced. Temporary mitigations and active migration plans are required.');
+    if(status==='achieved'&&!has('third-party test','pen test','external test'))G.push('For Achieved: vulnerability understanding must be verified with third-party testing.');
+    A.push('Provide vulnerability management process covering OT/ICS systems and patching records.'); A.push('Document temporary mitigations and migration plans for unsupported systems.');
+  }
+  if(id==='B5.a'){
+    has('business continuity','bcp','disaster recovery','bc/dr')?S.push('BC/DR plans referenced.'):G.push('No BC/DR plans evidenced. Documented and tested BC/DR plans covering NIS systems and dependencies are required.');
+    has('test','exercise','drill','tabletop','failover')?S.push('Testing of BC/DR plans referenced.'):G.push('No BC/DR plan testing evidenced. Plans must be tested for practicality, effectiveness, and completeness.');
+    !has('threat intel','threat intelligence','heightened','temporary measure')&&P.push('No evidence of using threat intelligence to trigger temporary security measures during periods of heightened risk.');
+    A.push('Provide BC/DR plans for NIS systems with recovery order and interdependencies.'); A.push('Provide test records showing different test methods have been used and findings actioned.');
+  }
+  if(id==='B5.c'){
+    has('backup','back-up')?S.push('Backup process referenced.'):G.push('No backup process evidenced for NIS systems.');
+    has('test','verified','restor')?S.push('Backup testing/verification referenced.'):G.push('No evidence of backup testing. Backups must be routinely tested to ensure they are functional and restorable.');
+    has('offline','segregated','air-gap','immutable','offsite')?S.push('Offline or segregated backup storage referenced.'):G.push('No offline or segregated backups evidenced. Backups must be accessible even from extreme events such as ransomware.');
+    A.push('Evidence comprehensive backups and provide restore test records with recovery time measurements.'); A.push('Evidence offline or segregated backup arrangements.');
+  }
+  if(id==='B6.a'){
+    has('culture','awareness','behaviour','attitude')?S.push('Security culture programme referenced.'):G.push('No security culture programme evidenced.');
+    has('report','reporting channel','raise concern')?S.push('Security concern reporting mechanism referenced.'):G.push('No clear reporting channels for security concerns evidenced. All staff must know how to raise concerns.');
+    !has('leadership','exec','management commitment','tone')&&G.push('No visible leadership commitment to security culture evidenced. Executive management must actively communicate security priorities.');
+    A.push('Evidence leadership communications and documented reporting channels for security concerns.');
+  }
+  if(id==='B6.b'){
+    has('training','awareness','education')?S.push('Cyber security training programme referenced.'):G.push('No cyber security training programme evidenced. Training for all roles is required.');
+    has('record','completion','tracked','lms')?S.push('Training records referenced.'):G.push('No training records evidenced. All staff training must be tracked.');
+    !has('ot','operational technology','scada')&&P.push('No OT/ICS-specific security training referenced. DGE operators must ensure training covers OT security context.');
+    !has('all staff','all employee','all level','executive','senior')&&G.push('No evidence of training coverage across all levels including executive and senior management.');
+    A.push('Provide training records showing all staff completion and refresh cycles.'); A.push('Ensure training programme covers NIS regulatory requirements and OT/ICS security context.');
+  }
+  // Objective C
+  if(id==='C1.a'){
+    has('siem','log management','monitoring','log collection')?S.push('Security monitoring/SIEM capability referenced.'):G.push('No security monitoring infrastructure evidenced.');
+    !has('ot monitoring','passive monitoring','ot siem','ics monitoring')&&G.push('No OT/ICS-specific monitoring evidenced. DGE OT environments require tools appropriate for OT protocols (e.g. passive network monitoring).');
+    has('user activity','ueba','user monitoring')?S.push('User activity monitoring referenced.'):G.push('No user activity monitoring evidenced. Monitoring must cover agreed suspicious or undesirable user behaviours.');
+    has('boundary','gateway','perimeter','network monitoring')?S.push('Network boundary monitoring referenced.'):G.push('No network boundary monitoring evidenced. At minimum, all IP connections at boundaries must be monitored.');
+    !has('ups','hvac','fire','supporting infrastructure','health')&&P.push('No monitoring of supporting infrastructure health evidenced. Ofgem supplementary guidance expects monitoring of UPS, HVAC, fire detection, power failover, and physical security system status.');
+    A.push('Provide monitoring architecture documentation covering NIS-in-scope systems including OT/ICS.'); A.push('Implement OT-appropriate passive monitoring solutions and evidence monitoring of supporting infrastructure health.');
+  }
+  if(id==='C1.b'){
+    has('integrity','tamper','immutable','read-only')?S.push('Log integrity protection referenced.'):G.push('No log integrity protection evidenced. Log data must be protected from modification or deletion.');
+    has('time sync','ntp','timestamp','synchronise')?S.push('Log time synchronisation referenced.'):G.push('No log time synchronisation evidenced. All log sources must be synchronised to a common time source.');
+    has('access control','restrict','authorised only')&&has('log')?S.push('Log access controls referenced.'):G.push('No controlled access to log data evidenced. Only authorised staff with business need should access logs.');
+    A.push('Implement and evidence log integrity protection and NTP synchronisation across all log sources.'); A.push('Implement log access controls with audit trail of all access.');
+  }
+  if(id==='C1.c'){
+    has('alert','rule','signature','detection rule')?S.push('Alert rules/signatures referenced.'):G.push('No alerting capability evidenced.');
+    has('false positive','tuning','test alert','validate')?S.push('Alert tuning and testing referenced.'):G.push('No evidence of alert testing and validation. Alerts must be tested for reliability and to distinguish genuine incidents from false alarms.');
+    !has('priorit','triage','essential function')&&G.push('No alert prioritisation by essential function relevance evidenced.');
+    A.push('Evidence alert rules covering DGE-sector-relevant IoCs.'); A.push('Provide alert testing and tuning records.');
+  }
+  if(id==='C1.d'){
+    has('threat intelligence','threat intel','ncsc','isac','infoshare')?S.push('Threat intelligence sources referenced.'):G.push('No threat intelligence sources evidenced. Sector-relevant threat intelligence is required for DGE OES.');
+    !has('sector','energy','dge','downstream','electricity','gas')&&P.push('No DGE-sector-specific threat intelligence referenced. OES should use sources including DESNZ industry collaboration and NCSC.');
+    has('signature','update','ioc')?S.push('IoC/signature updates referenced.'):G.push('No evidence of IoC and signature updates for protective technologies.');
+    A.push('Document threat intelligence sources with rationale for DGE sector relevance.'); A.push('Engage with DESNZ industry collaboration, NCSC CISP, and sector ISAC.');
+  }
+  if(id==='C1.e'){
+    has('soc','security operations','analyst','monitoring team')?S.push('Monitoring team/SOC referenced.'):G.push('No monitoring staff or SOC function evidenced.');
+    !has('ot','operational technology')&&has('monitor')&&G.push('No OT/ICS monitoring expertise evidenced. Monitoring staff must understand OT environments they protect.');
+    has('outsource','managed security','mssp')&&P.push('Outsourced/MSSP monitoring referenced. Ensure MSSP has OT expertise and governance/reporting arrangements defined for NIS compliance.');
+    A.push('Define monitoring roles including skills requirements and OT expertise.'); A.push('Evidence monitoring tools process all collected log data from NIS-in-scope systems including OT.');
+  }
+  if(id==='C2.a'){
+    has('baseline','normal behaviour','normal operation','known good')?S.push('System behaviour baseline referenced.'):G.push('No documented baseline of normal system behaviour evidenced. This is a prerequisite for abnormality-based detection.');
+    has('abnormal','anomal','deviation','unusual')?S.push('Abnormality detection concepts referenced.'):G.push('No defined system abnormalities to detect malicious activity evidenced.');
+    !has('ot','scada','ics','control system','plc')&&G.push('No OT/ICS-specific system behaviour understanding evidenced. Normal and abnormal behaviour must be defined for OT environments specifically.');
+    A.push('Document baseline normal behaviour for all NIS-in-scope systems especially OT/ICS.'); A.push('Define a catalogue of system abnormalities informed by DGE-sector attack scenarios and NCSC threat intelligence.');
+  }
+  if(id==='C2.b'){
+    has('hunt','threat hunt','proactive','search')?S.push('Proactive threat hunting activity referenced.'):G.push('No proactive threat hunting evidenced. Routine proactive searches are required — not just reactive alerting.');
+    has('confident','confidence','effectiveness','validated')?S.push('Confidence in effectiveness of proactive detection referenced.'):G.push('No validation of proactive search effectiveness evidenced. Must be validated through exercises or red/purple team activities.');
+    A.push('Implement and evidence a regular threat hunting programme for NIS-in-scope systems including OT/ICS.'); A.push('Validate effectiveness through purple team exercises or equivalent activities.');
+  }
+  // Objective D
+  if(id==='D1.a'){
+    has('incident response plan','irp','incident plan','response plan')?S.push('Incident response plan referenced.'):G.push('No documented incident response plan evidenced. A comprehensive IRP is a fundamental requirement.');
+    has('nis','ofgem','72 hour','72-hour','notification','regulatory')?S.push('NIS regulatory notification requirements referenced in incident plan.'):G.push('CRITICAL: No reference to NIS regulatory notification requirements (72-hour notification to Ofgem). This is a mandatory compliance requirement — failure is a contravention of Regulation 11.');
+    !has('supply chain','supplier')&&G.push('No supply chain incident response integration evidenced. IRP must address incidents arising from or affecting the supply chain.');
+    A.push('Develop comprehensive IRP covering the full incident lifecycle for NIS-in-scope systems.'); A.push('Integrate NIS regulatory notification procedures (72-hour to Ofgem, 30-day handling reports) into the IRP.');
+  }
+  if(id==='D1.b'){
+    has('response team','incident team','cirt','csirt')?S.push('Incident response team referenced.'):G.push('No incident response team evidenced. A defined team with skills and authority is required.');
+    !has('external support','retainer','specialist','crest','ncsc')&&G.push('No external incident response support arrangements evidenced. Contracts with specialist cyber incident responders (e.g. CREST-certified) should be in place.');
+    !has('backup','back-up','reduced capacity','fallback')&&G.push('No backup mechanisms for essential function continuity during an incident evidenced.');
+    A.push('Define response team with skills and authority.'); A.push('Establish external specialist cyber incident response support (CREST-certified retainer).');
+  }
+  if(id==='D1.c'){
+    has('exercise','drill','tabletop','simulation')?S.push('Incident response exercises referenced.'):G.push('No incident response exercises evidenced. Regular, structured exercises testing all parts of the response cycle are required.');
+    has('scenario','threat','intelligence')&&has('exercise','drill')?S.push('Threat-informed exercise scenarios referenced.'):G.push('No threat-informed exercise scenarios evidenced. Scenarios must draw on DGE-sector threat intelligence and past incidents.');
+    !has('lesson','finding','improvement')&&G.push('No evidence exercise findings feed into improvements.');
+    !has('restoration','recovery','normal operation')&&G.push('No evidence exercises test restoration of normal essential function levels — not just containment.');
+    A.push('Establish a regular exercise programme with DGE-sector threat-informed scenarios.'); A.push('Document exercise findings and evidence improvements are implemented.');
+  }
+  if(id==='D2.a'){
+    has('root cause','rca','post-incident')?S.push('Root cause analysis process referenced.'):G.push('No root cause analysis process evidenced. RCA must be conducted routinely following incidents.');
+    !has('organisational','process','governance','human factor')&&G.push('No non-technical root cause analysis evidenced. RCA must cover governance, process, and human factors — not just technical vulnerabilities.');
+    A.push('Implement a formal RCA process covering both technical and organisational factors.'); A.push('Provide RCA reports from past incidents with remediation tracking.');
+  }
+  if(id==='D2.b'){
+    has('lesson','lessons learned','review','post-incident')?S.push('Lessons learned process referenced.'):G.push('No lessons learned process evidenced.');
+    !has('senior management','board','risk management')&&G.push('No evidence lessons learned are fed to senior management and incorporated into risk management.');
+    !has('priorit','urgent','immediate')&&has('improvement')&&G.push('No prioritisation of security improvements from lessons learned evidenced.');
+    A.push('Implement a documented lessons learned policy covering all dimensions.'); A.push('Evidence lessons are fed to senior management and incorporated into NIS Annual Reporting.');
+  }
+  // Objective E
+  if(id==='E1.a'){
+    has('board','board-level')&&has('physical security','physical')?S.push('Board-level accountability for physical security referenced.'):G.push('No board-level accountability for physical security of NIS-hosting sites evidenced. A named board-level individual is required (mirrors A1.a requirement but specifically for physical security of NIS).');
+    has('raci','roles and responsibilities')&&has('physical')?S.push('Physical security roles and responsibilities framework referenced.'):G.push('No RACI or roles/responsibilities framework integrating physical security roles evidenced. Ofgem expects a master list covering both physical and cyber security roles relevant to NIS.');
+    has('register','facility','site register','zone')&&has('physical')?S.push('Register of facilities and zones containing NIS systems referenced.'):G.push('No register of facilities and critical zones containing NIS-in-scope systems evidenced. Ofgem requires OES to demonstrate awareness of all relevant sites and specific zones (control rooms, equipment rooms) requiring enhanced physical access controls.');
+    has('physical security risk','physical risk')&&has('nis','network and information')?S.push('Physical security risk assessment linked to NIS evidenced.'):G.push('No physical security risk assessment covering NIS components evidenced. These assessments must be explicitly linked to the NIS risk register and improvement plan — physical risks treated as NIS risks.');
+    has('npsa','national protective security','cpni')?S.push('NPSA engagement referenced.'):G.push('No NPSA engagement evidenced. Ofgem uses the NPSA website as its primary reference when assessing physical security attainment. This is a specific, testable requirement. OES with CNI sites must have an established NPSA security advisor contact.');
+    has('integrat','cyber and physical','physical and cyber','mutually support','complement')?S.push('Integration between physical and cyber security management referenced.'):G.push('No integrated physical and cyber security management evidenced. Physical and cyber security policies and plans must be mutually supporting — including cyber security of physical security systems themselves (access control, CCTV).');
+    A.push('Appoint and document a named board-level individual accountable for physical security of NIS-hosting sites.');
+    A.push('Develop a register of all facilities and critical zones containing NIS-in-scope systems.');
+    A.push('Conduct physical security risk assessments linked to your NIS risk register and improvement plan.');
+    A.push('Establish NPSA contact — CNI-designated sites: named NPSA security advisor; others: relevant NPSA sector forum. Access NPSA extranet for detailed guidance.');
+    A.push('Integrate physical and cyber security management: ensure physical access zones map to network zones; include IT-networked physical security systems in NIS scope.');
+  }
+  if(id==='E1.b'){
+    has('npsa')&&has('design','implement','control','guidance')?S.push('NPSA guidance referenced in physical security control design/implementation.'):G.push('No evidence NPSA physical security guidance has been referenced when designing or implementing controls. Ofgem uses NPSA guidance as its primary reference — this is a specific and testable requirement.');
+    has('access control system','cctv','video management','intruder detection')&&has('nis scope','in scope','network and information')?S.push('IT-networked physical security systems referenced in NIS scope.'):G.push('No evidence IT-networked physical security systems (electronic access control, CCTV/video management, intruder detection) are in the NIS scope. These are network and information systems in their own right and must be included, with cyber security controls applied.');
+    !has('capss','cyber assurance of physical security','ncsc assured')&&P.push('No reference to the CAPSS (Cyber Assurance of Physical Security Systems) scheme. For new IT-networked physical security system deployments, Ofgem requires CAPSS-assured devices or a recognised equivalent.');
+    has('zone','physical zone','zone mapping')&&has('network zone','cyber zone','dmz','network architecture')?S.push('Alignment between physical security zones and network security zones referenced.'):G.push('No evidence physical security zones map to network security zones. Critical OT networks should be physically housed in areas with enhanced physical security.');
+    A.push('Document how NPSA guidance has been used to inform physical security control design and implementation.');
+    A.push('Review NIS scope to include all IT-networked physical security systems and apply cyber security controls (patching, configuration management, access control) to them.');
+    A.push('For new physical security system procurement: specify CAPSS-assured devices or document use of a recognised equivalent.');
+    A.push('Produce a zone mapping document showing alignment between physical security zones and network security zones.');
+  }
+  if(id==='E2.a'){
+    has('resilience risk','broader risk','non-malicious','environmental','non-cyber')?S.push('Broader/non-malicious resilience risks referenced.'):G.push('No evidence risk assessments cover non-malicious hazards. Ofgem requires NIS risk assessments to explicitly go beyond cyber and physical tampering to cover accidents, failures, and environmental factors.');
+    const hazards=[
+      {k:['power','ups','generator','electricity supply'],l:'power loss'},
+      {k:['hardware failure','hardware fault','equipment failure'],l:'hardware failure/lead-times'},
+      {k:['software failure','software fault','firmware failure'],l:'software/firmware failure'},
+      {k:['obsolete','obsolescence','end of life','eol'],l:'obsolescence and replacement unavailability'},
+      {k:['accidental damage','cable damage','physical damage','severed'],l:'accidental physical damage'},
+      {k:['fire','flood','hvac','environmental','temperature','water'],l:'environmental hazards (fire, flooding, HVAC)'},
+    ];
+    const covered=hazards.filter(h=>h.k.some(k=>combined.includes(k)));
+    const missing=hazards.filter(h=>!h.k.some(k=>combined.includes(k)));
+    covered.length>0&&S.push('Broader resilience hazards referenced: '+covered.map(h=>h.l).join(', ')+'.');
+    missing.length>0&&G.push('The following hazard categories do not appear to be addressed: '+missing.map(h=>h.l).join(', ')+'. Ofgem specifically cites these categories as examples of risks that must be assessed.');
+    has('control','mitigat','reduc')&&has('resilience','environmental','power','failure','hazard')?S.push('Controls or mitigations for broader resilience risks referenced.'):G.push('No evidence of controls in place for broader resilience risks. Risk identification alone is insufficient — active and effective risk management is required.');
+    has('improvement plan','action','remediat')&&has('resilience','environmental','power','failure')?S.push('Improvement plan actions for broader resilience risks referenced.'):G.push('No NIS improvement plan actions for broader resilience risks evidenced. Risks requiring treatment must have corresponding improvement plan entries.');
+    has('monitoring')&&has('ups','power','hvac','fire','supporting infrastructure','cooling')?S.push('Monitoring extended to supporting infrastructure health referenced.'):P.push('No monitoring of supporting infrastructure health evidenced. Ofgem supplementary guidance specifically expects monitoring to extend to UPS status, HVAC, fire detection, emergency power, and physical security system functioning.');
+    !has('b5','bc/dr','business continuity','e1','physical security')&&P.push('No cross-reference between E2.a broader resilience risks and BC/DR plans (B5.a) or physical security assessments (E1.a). Ofgem expects an integrated all-risks approach.');
+    A.push('Expand NIS risk assessments to cover all non-malicious hazard categories: power loss, hardware failure and obsolescence, software failure, accidental damage, and environmental hazards.');
+    A.push('Document controls in place for each identified broader resilience risk.');
+    A.push('Link broader resilience risks to NIS improvement plan actions.');
+    A.push('Extend monitoring programme to cover supporting infrastructure health: UPS, HVAC, emergency power, fire detection, and physical security system status.');
+    A.push('Integrate E2.a risk assessments with BC/DR planning (B5.a) and physical security risk assessments (E1.a) for a holistic all-risks approach.');
+  }
+  // generic fallback
+  if(S.length===0&&G.length===0){
+    has('policy','process','documented','evidence')?S.push('Some documentation and process controls appear to be referenced.'):G.push('Evidence description is too brief for meaningful analysis.');
+    wc<60&&G.push('The level of detail is insufficient. Provide specific document names, dates, system names, and examples of controls in practice.');
+    status==='achieved'&&wc<100&&G.push('For Achieved status, the level of detail provided is insufficient. More specific evidence is required.');
+    A.push('Provide more specific evidence details including document names, dates, and examples of controls in practice.');
+  }
+  if(status==='achieved'&&G.length>3)G.push('OVERALL: The number of identified gaps suggests the evidence may be more consistent with Partially Achieved or Not Achieved than Achieved.');
+  const sum=G.length===0?'Evidence appears broadly consistent with '+( status==='achieved'?'Achieved':status==='partially'?'Partially Achieved':'the claimed status')+', subject to the observations above.':G.length+' gap(s) identified. '+A.length+' recommended action(s).';
+  return{S,G,P,A,sum};
+}
+
+function renderResult(r, status) {
+  const statusMap={achieved:{cls:'b-ach',txt:'ACHIEVED'},partially:{cls:'b-par',txt:'PARTIALLY ACHIEVED'},'not-achieved':{cls:'b-not',txt:'NOT ACHIEVED'},'not-relevant':{cls:'b-nr',txt:'NOT RELEVANT'}};
+  const sm=statusMap[status]||statusMap['not-achieved'];
+  let html=`<div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+      <div class="sec-title">Gap analysis results</div>
+      <span class="badge ${sm.cls}">${sm.txt}</span>
+    </div>
+    <div class="info-box" style="margin-bottom:12px">${r.sum}</div>`;
+  if(r.S.length){html+=`<div class="gap-section-lbl lbl-s">&#10003; Strengths / what is in place</div>`;r.S.forEach(s=>{html+=`<div class="gap-strength">${s}</div>`;});}
+  if(r.G.length){html+=`<div class="gap-section-lbl lbl-g">&#10005; Gaps / missing evidence</div>`;r.G.forEach(g=>{html+=`<div class="gap-gap">${g}</div>`;});}
+  if(r.P.length){html+=`<div class="gap-section-lbl lbl-p">&#9651; Observations / partial considerations</div>`;r.P.forEach(p=>{html+=`<div class="gap-partial">${p}</div>`;});}
+  if(r.A.length){html+=`<div class="gap-section-lbl lbl-a">&#8594; Recommended actions</div>`;r.A.forEach((a,i)=>{html+=`<div class="gap-action"><span style="min-width:20px;font-family:var(--font-mono);font-size:11px;color:var(--color-text-info);font-weight:500">${i+1}.</span><span>${a}</span></div>`;});}
+  html+=`<hr class="divider"><div class="info-box"><strong style="font-family:var(--font-mono);font-size:11px">Disclaimer:</strong> This gap analysis supports self-assessment and must not replace expert judgement by suitably qualified personnel, as required by Ofgem NIS Guidance v3.0 s.5. Validate all findings against actual controls, documentation, and organisational context.</div></div>`;
+  document.getElementById('gap-result').innerHTML=html;
+  document.getElementById('gap-result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function showTab(name, btn) {
+  ['evidence','gap','about'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display=t===name?'block':'none';
+  });
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+buildOptions('sel-ev');
+buildOptions('sel-gap');
+</script>
